@@ -100,6 +100,9 @@ treeshap.model_unified <- function(unified_model, x, interactions = FALSE, verbo
   verbose <- verbose[1] > 0 # so verbose = numeric will work too
   x <- as.data.frame(x)
 
+  check_unified_structure(model)
+  check_numeric_data(x)
+
   # adapting model representation to C++ and extracting from dataframe to vectors
   roots <- which(model$Node == 0) - 1
   yes <- model$Yes - 1
