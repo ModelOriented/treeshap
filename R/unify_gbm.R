@@ -65,10 +65,10 @@ gbm.unify <- function(gbm_model, data) {
   y <- y[, c("Tree", "Node", "Feature", "Decision.type", "Split", "Yes", "No", "Missing", "ErrorReduction", "Cover")]
   colnames(y) <- c("Tree", "Node", "Feature", "Decision.type", "Split", "Yes", "No", "Missing", "Prediction", "Cover")
 
-  ID <- paste0(y$Node, "-", y$Tree)
-  y$Yes <- match(paste0(y$Yes, "-", y$Tree), ID)
-  y$No <- match(paste0(y$No, "-", y$Tree), ID)
-  y$Missing <- match(paste0(y$Missing, "-", y$Tree), ID)
+  ID <- node_tree_key(y$Node, y$Tree)
+  y$Yes <- match(node_tree_key(y$Yes, y$Tree), ID)
+  y$No <- match(node_tree_key(y$No, y$Tree), ID)
+  y$Missing <- match(node_tree_key(y$Missing, y$Tree), ID)
 
   # Here we lose "Quality" information
   y[!is.na(Feature), Prediction := NA]

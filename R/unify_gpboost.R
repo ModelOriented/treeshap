@@ -91,10 +91,10 @@ gpboost.unify <- function(gpb_model, data, recalculate = FALSE) {
   colnames(df) <- c("Tree", "Node", "Feature", "Decision.type", "Split", "Yes", "No", "Missing", "Prediction", "Cover")
   attr(df, "sorted") <- NULL
 
-  ID <- paste0(df$Node, "-", df$Tree)
-  df$Yes <- match(paste0(df$Yes, "-", df$Tree), ID)
-  df$No <- match(paste0(df$No, "-", df$Tree), ID)
-  df$Missing <- match(paste0(df$Missing, "-", df$Tree), ID)
+  ID <- node_tree_key(df$Node, df$Tree)
+  df$Yes <- match(node_tree_key(df$Yes, df$Tree), ID)
+  df$No <- match(node_tree_key(df$No, df$Tree), ID)
+  df$Missing <- match(node_tree_key(df$Missing, df$Tree), ID)
 
   # Here we lose "Quality" information
   df$Prediction[!is.na(df$Feature)] <- NA

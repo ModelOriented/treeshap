@@ -69,6 +69,9 @@ set_reference_dataset <- function(unified_model, x) {
   }
 
 
+  check_unified_structure(model)
+  check_numeric_data(x)
+
   # adapting model representation to C++ and extracting from dataframe to vectors
   roots <- which(model$Node == 0) - 1
   yes <- model$Yes - 1

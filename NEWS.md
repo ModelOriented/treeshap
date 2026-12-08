@@ -1,4 +1,6 @@
 # treeshap (development version)
+* Fixed R crashing (segfault) in `ranger.unify` and `randomForest.unify` for trees with node ids of 100000 or more: node ids are no longer written in scientific notation when matching children to nodes ([#13](https://github.com/ModelOriented/treeshap/issues/13)).
+* `set_reference_dataset`, `treeshap` and `predict` now give an error instead of crashing R when the data has columns that cannot be converted to numbers or the unified model has a child that does not exist.
 
 # treeshap 0.4.0
 * Cleanup in #52 (https://github.com/ModelOriented/treeshap/pull/52). Thanks @kapsner

@@ -63,9 +63,9 @@ ranger_unify.common <- function(x, n, data, feature_names) {
   y$Decision.type <- factor(x = rep("<=", times = nrow(y)), levels = c("<=", "<"))
   y[is.na(get("Feature")), ("Decision.type") := NA]
 
-  ID <- paste0(y$Node, "-", y$Tree)
-  y$Yes <- match(paste0(y$Yes, "-", y$Tree), ID)
-  y$No <- match(paste0(y$No, "-", y$Tree), ID)
+  ID <- node_tree_key(y$Node, y$Tree)
+  y$Yes <- match(node_tree_key(y$Yes, y$Tree), ID)
+  y$No <- match(node_tree_key(y$No, y$Tree), ID)
 
   # Here we lose "Quality" information
   y[!is.na(get("Feature")), ("Prediction") := NA]

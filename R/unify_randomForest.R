@@ -91,9 +91,9 @@ randomForest.unify <- function(rf_model, data) {
   y[, Missing := NA]
   y[, Missing := as.integer(Missing)] # seems not, but needed
 
-  ID <- paste0(y$Node, "-", y$Tree)
-  y$Yes <- match(paste0(y$Yes, "-", y$Tree), ID)
-  y$No <- match(paste0(y$No, "-", y$Tree), ID)
+  ID <- node_tree_key(y$Node, y$Tree)
+  y$Yes <- match(node_tree_key(y$Yes, y$Tree), ID)
+  y$No <- match(node_tree_key(y$No, y$Tree), ID)
 
   y$Cover <- 0
 

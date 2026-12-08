@@ -51,6 +51,9 @@ predict.model_unified <- function(object, x, ...) {
     stop("Dataset does not contain all features occurring in the model.")
   }
 
+  check_unified_structure(model)
+  check_numeric_data(x)
+
   # adapting model representation to C++ and extracting from dataframe to vectors
   roots <- which(model$Node == 0) - 1
   yes <- model$Yes - 1
